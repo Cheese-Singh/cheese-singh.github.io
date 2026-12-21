@@ -202,7 +202,7 @@
 
     .project-card.research { border-left: 3px solid var(--accent-strong); }
 
-    .project-card.flagship {
+    .project-card.primary {
       position: relative;
       overflow: hidden;
       padding: 1.5rem;
@@ -214,7 +214,7 @@
       box-shadow: 0 8px 28px rgba(50, 65, 120, 0.07);
     }
 
-    .project-card.flagship::after {
+    .project-card.primary::after {
       content: "";
       position: absolute;
       top: -90px;
@@ -227,7 +227,7 @@
       pointer-events: none;
     }
 
-    .project-card.flagship:hover { border-color: var(--accent-strong); box-shadow: 0 12px 34px rgba(50, 65, 120, 0.1); }
+    .project-card.primary:hover { border-color: var(--accent-strong); box-shadow: 0 12px 34px rgba(50, 65, 120, 0.1); }
 
     .proj-top {
       display: flex;
@@ -239,7 +239,7 @@
 
     .proj-name { font-size: 14px; font-weight: 500; letter-spacing: -0.01em; color: var(--text-primary); }
 
-    .flagship .proj-name { font-size: 16px; font-weight: 600; }
+    .primary .proj-name { font-size: 16px; font-weight: 600; }
 
     .proj-name-link { text-decoration: none; transition: color 0.15s ease; }
     .proj-name-link:hover { color: var(--accent-text); }
@@ -257,7 +257,7 @@
       white-space: nowrap;
     }
 
-    .proj-badge.flagship-badge { background: transparent; color: var(--accent-text); border: 0.5px solid var(--accent-border); }
+    .proj-badge.primary-badge { background: transparent; color: var(--accent-text); border: 0.5px solid var(--accent-border); }
     .proj-badge.complete { background: var(--status-bg); color: var(--status-text); }
     .proj-badge.in-progress { background: transparent; border: 0.5px dashed var(--border-hover); }
 
@@ -286,7 +286,7 @@
       margin-bottom: 1rem;
     }
 
-    .flagship .proj-desc { max-width: 625px; }
+    .primary .proj-desc { max-width: 625px; }
 
     .proj-desc strong { font-weight: 500; color: var(--text-primary); }
     .proj-desc ul { margin: 0.5rem 0 0 1.1rem; }
@@ -305,7 +305,7 @@
       letter-spacing: 0.02em;
     }
 
-    .flagship .tag { background: rgba(100, 115, 170, 0.08); }
+    .primary .tag { background: rgba(100, 115, 170, 0.08); }
 
     .proj-footer { display: flex; justify-content: flex-end; }
 
@@ -318,7 +318,7 @@
     }
 
     .proj-link:hover { color: var(--text-primary); }
-    .flagship .proj-link { color: var(--accent-text); }
+    .primary .proj-link { color: var(--accent-text); }
 
     /* ---------- Publications ---------- */
     .pub-card {
@@ -435,7 +435,7 @@
       .hero h1 { font-size: 26px; }
       .proj-top { flex-direction: column; }
       .proj-badges { justify-content: flex-start; }
-      .project-card.flagship { padding: 1.25rem; }
+      .project-card.primary { padding: 1.25rem; }
       .skill-row { grid-template-columns: 1fr; gap: 0.2rem; }
     }
   </style>
@@ -493,11 +493,12 @@
         <h2 class="section-label">Projects</h2>
 
         <!-- Gwen -->
-        <article class="project-card flagship">
+        <article class="project-card primary">
           <div class="proj-top">
             <a class="proj-name proj-name-link" href="https://github.com/Cheese-Singh/Gwen-v1" target="_blank" rel="noopener">Gwen — Local Personal AI Assistant</a>
             <div class="proj-badges">
-              <span class="proj-badge flagship-badge">Flagship · Apr 2026 – Present</span>
+              <span class="proj-badge primary-badge">Primary</span>
+              <span class="proj-badge">Apr 2026 – Present</span>
               <span class="live-badge"><span class="live-dot"></span>v1.1 · Live</span>
             </div>
           </div>
@@ -524,10 +525,11 @@
         </article>
 
         <!-- LLM Cascade -->
-        <article class="project-card research">
+        <article class="project-card research primary">
           <div class="proj-top">
             <span class="proj-name">LLM Cascade — Minimum Sufficient Inference</span>
             <div class="proj-badges">
+              <span class="proj-badge primary-badge">Primary</span>
               <span class="proj-badge">Research · 2026</span>
               <span class="proj-badge complete">Phase IV complete</span>
             </div>
@@ -555,6 +557,35 @@
           </div>
           <div class="proj-footer">
             <a class="proj-link" href="https://github.com/Cheese-Singh/LLM-Cascade" target="_blank" rel="noopener">View Phase I–IV on GitHub ↗</a>
+          </div>
+        </article>
+
+        <!-- WhiteBoxer -->
+        <article class="project-card research primary">
+          <div class="proj-top">
+            <span class="proj-name">WhiteBoxer — Parameter-Efficient Adaptation for Supportive Dialogue</span>
+            <div class="proj-badges">
+              <span class="proj-badge primary-badge">Primary</span>
+              <span class="proj-badge">Research · 2026</span>
+              <span class="proj-badge in-progress">Evaluation in progress</span>
+            </div>
+          </div>
+          <p class="proj-desc">
+            A controlled study of parameter-efficient fine-tuning strategies for OPT-350M on mental-health-oriented
+            supportive conversation. It compares dense LoRA, structured feed-forward neuron pruning with LoRA, and
+            LoRA with residual bottleneck adapters against the unmodified base model.
+          </p>
+          <div class="proj-desc">
+            <ul>
+              <li><strong>Data:</strong> MentalChat16K and ESConv, with held-out evaluation.</li>
+              <li><strong>Test perplexity:</strong> 8.80 for Dense LoRA, 9.48 for Pruned LoRA, and 8.69 for LoRA + Adapters, compared with 20.25 for base OPT-350M.</li>
+              <li><strong>Evaluation:</strong> generated-response quality, repetition, context handling, and failure analysis. This is a non-clinical research prototype, not a clinically validated system.</li>
+            </ul>
+          </div>
+          <div class="proj-stack">
+            <span class="tag">OPT-350M</span><span class="tag">PEFT</span><span class="tag">LoRA</span>
+            <span class="tag">Structured Pruning</span><span class="tag">Bottleneck Adapters</span>
+            <span class="tag">MentalChat16K</span><span class="tag">ESConv</span><span class="tag">Conversational Evaluation</span>
           </div>
         </article>
 
