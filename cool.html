@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ekamveer Singh</title>
-<meta name="description" content="Ekamveer Singh, B.Tech CSE-AI at PEC Chandigarh. Inference-time reliability and efficiency for LLM systems: routing, verification, and local-first deployment.">
+<meta name="description" content="Ekamveer Singh (Ekam), B.Tech CSE-AI at PEC Chandigarh. Inference-time reliability and efficiency for LLM systems: routing, verification, and local-first deployment.">
 <meta name="theme-color" content="#000000">
 <meta property="og:title" content="Ekamveer Singh">
 <meta property="og:description" content="Making LLM inference reliable, efficient, and no bigger than it needs to be.">
@@ -36,6 +36,7 @@ h1{font-size:clamp(42px,7.2vw,96px);letter-spacing:-.045em;line-height:1.02;max-
 figure{padding:clamp(64px,9vw,120px) 0 56px}
 canvas{display:block;width:100%;height:280px}
 .tierlabels{display:grid;grid-template-columns:repeat(4,1fr);font-size:13px;color:var(--silver);border-top:1px solid #1f2024;padding-top:16px;gap:8px;overflow-wrap:anywhere}
+.tierlabels div:nth-child(2) b{color:#9dbdff}.tierlabels div:nth-child(3) b{color:#be96ff}.tierlabels div:nth-child(4) b{color:#5ed68a}
 .tierlabels b{display:block;color:var(--white);font-weight:500;font-size:clamp(20px,3vw,34px);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 figcaption{margin-top:32px;font-size:13px;color:#7d818a;max-width:72ch}
 
@@ -119,7 +120,7 @@ footer .btn{display:inline-block;overflow-wrap:anywhere;max-width:100%}
     </nav>
     <div class="intro">
       <h1>Only as much intelligence as the problem needs.</h1>
-      <p class="bio">I’m Ekamveer (Kam), a B.Tech CSE-AI student at PEC Chandigarh. I work on making LLM inference reliable and efficient, through routing, verification and local-first deployment.</p>
+      <p class="bio">I’m Ekamveer Singh (Ekam), a B.Tech CSE-AI student at PEC Chandigarh. I work on making LLM inference reliable and efficient, through routing, verification and local-first deployment.</p>
       <div class="actions">
         <a class="btn" href="#projects">View my work</a>
         <a class="btn" href="./index.html">Make it Basic ↗</a>
@@ -128,11 +129,11 @@ footer .btn{display:inline-block;overflow-wrap:anywhere;max-width:100%}
       </div>
     </div>
     <figure>
-      <canvas id="flow" role="img" aria-label="Of 100 code problems, 92 were resolved by the first model, 8 by the second, and none needed the third or fourth."></canvas>
+      <canvas id="flow" role="img" aria-label="Of 301 problems pooled from eight test sets, 197 stopped at the first model, 93 at the second, 1 at the third and 10 at the fourth."></canvas>
       <div class="tierlabels" aria-hidden="true">
-        <div><b>92</b>gpt-oss-20b</div><div><b>8</b>gemma4</div><div><b>0</b>nemotron-3-super</div><div><b>0</b>nemotron-3-ultra</div>
+        <div><b>197</b>gpt-oss-20b</div><div><b>93</b>gemma4</div><div><b>1</b>nemotron-3-super</div><div><b>10</b>nemotron-3-ultra</div>
       </div>
-      <figcaption>Where 100 code problems stopped in Phase I of my LLM Cascade study. All passed their tests, with mean tokens per query rising from 693 (first model alone) to 808. The motion is illustrative.</figcaption>
+      <figcaption>Where 301 problems stopped, pooled from eight separate test sets run through the same four-model ladder. Each problem is one streak and is counted once. Streak positions are illustrative; the counts are not.</figcaption>
     </figure>
   </div>
 </header>
@@ -292,26 +293,31 @@ footer .btn{display:inline-block;overflow-wrap:anywhere;max-width:100%}
   var c=document.getElementById('flow'),x=c.getContext('2d'),w,h,dots=[];
   var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   function rnd(n){var v=Math.sin(n*12.9898)*43758.5453;return v-Math.floor(v);}
-  for(var i=0;i<100;i++){
-    var far=i%12===5&&i<96;            /* exactly 8 of 100 go on to model 2 */
-    dots.push({far:far,y:(i+.5)/100,o:rnd(i+1),s:rnd(i+101)});
-  }
+  /* Pooled counts of where each problem stopped (L1-L2-L3-L4). One dot per problem. */
+  var sets=[[92,8,0,0],[13,2,0,0],[11,4,0,0],[40,10,0,0],[7,16,0,3],[9,29,1,4],[3,20,0,3],[22,4,0,0]];
+  var tiers=[];
+  sets.forEach(function(r){r.forEach(function(n,k){for(var j=0;j<n;j++)tiers.push(k);});});
+  var order=tiers.map(function(_,i){return i;}).sort(function(a,b){return rnd(a+7)-rnd(b+7);});
+  var N=tiers.length;
+  order.forEach(function(src,i){dots.push({k:tiers[src],y:(i+.5)/N,o:rnd(i+1),s:rnd(i+401)});});
   function size(){
     var r=devicePixelRatio||1;w=c.clientWidth;h=c.clientHeight;
     c.width=w*r;c.height=h*r;x.setTransform(r,0,0,r,0,0);
     if(still)draw(0);
   }
+  var rgbs=['255,255,255','157,189,255','190,150,255','94,214,138'];
   function draw(t){
     x.clearRect(0,0,w,h);
     x.fillStyle='#24262b';
     for(var k=0;k<4;k++)x.fillRect(Math.round(w*k/4),0,1,h);
     dots.forEach(function(d){
       var p=still?.8:(t/7000+d.o)%1;
-      var end=w*(d.far?.29+d.s*.17:.05+d.s*.16);
+      var end=w*(d.k*.25+.04+d.s*.17);
       var q=Math.min(p/.7,1),e=1-Math.pow(1-q,3);
       var px=end*e,py=8+d.y*(h-16);
       var a=p>.85?(1-p)/.15:Math.min(p*8,1);
-      var rgb=d.far?'157,189,255':'255,255,255';
+      if(d.k>1)a=Math.min(1,a*1.25);
+      var rgb=rgbs[d.k];
       var tail=x.createLinearGradient(px-48,0,px,0);
       tail.addColorStop(0,'rgba('+rgb+',0)');tail.addColorStop(1,'rgba('+rgb+','+a*.7+')');
       x.fillStyle=tail;x.fillRect(Math.max(0,px-48),py,Math.min(48,px),1);
