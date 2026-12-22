@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ekamveer Singh</title>
+<meta name="description" content="Ekamveer Singh, B.Tech CSE-AI at PEC Chandigarh. Inference-time reliability and efficiency for LLM systems: routing, verification, and local-first deployment.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Ekamveer Singh">
+<meta property="og:description" content="Making LLM inference reliable, efficient, and no bigger than it needs to be.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--black:#000;--white:#fff;--ink:#0a0a0c;--muted:#63666d;--line:#e3e4e8;--mist:#f4f5f7;--silver:#a1a5ae;--ice:#9dbdff}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--white);color:var(--ink);font:400 16px/1.65 Geist,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:5px;text-decoration-thickness:1px}
+a:focus-visible,summary:focus-visible{outline:2px solid #4c7dff;outline-offset:4px}
+.wrap{width:min(1200px,100% - 48px);margin:0 auto}
+h1,h2,h3{font-weight:500;line-height:1.08;text-wrap:balance}
+
+.hero{background:var(--black);color:var(--white)}
+nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:28px 0;font-size:14px;border-bottom:1px solid #1f2024}
+nav>span{font-weight:500}
+nav ul{display:flex;flex-wrap:wrap;gap:32px;list-style:none;color:var(--silver)}
+nav a{text-decoration:none}nav a:hover{color:var(--white)}
+.intro{padding-top:clamp(72px,11vw,148px);text-align:center}
+h1{font-size:clamp(42px,7.2vw,96px);letter-spacing:-.045em;line-height:1.02;max-width:13ch;margin:0 auto}
+.bio{max-width:60ch;margin:32px auto 0;color:var(--silver);font-size:clamp(16px,1.6vw,19px)}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:28px;margin-top:40px;font-size:15px}
+.btn{background:var(--white);color:var(--black);text-decoration:none;border-radius:100px;padding:13px 28px;font-weight:500}
+.btn:hover{background:var(--ice)}
+figure{padding:clamp(64px,9vw,120px) 0 56px}
+canvas{display:block;width:100%;height:280px}
+.tierlabels{display:grid;grid-template-columns:repeat(4,1fr);font-size:13px;color:var(--silver);border-top:1px solid #1f2024;padding-top:16px;gap:8px;overflow-wrap:anywhere}
+.tierlabels b{display:block;color:var(--white);font-weight:500;font-size:clamp(20px,3vw,34px);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+figcaption{margin-top:32px;font-size:13px;color:#7d818a;max-width:72ch}
+
+section{display:grid;grid-template-columns:300px minmax(0,1fr);gap:48px;padding:clamp(80px,10vw,144px) 0 0}
+section>h2{font-size:clamp(28px,3vw,36px);letter-spacing:-.03em;align-self:start;position:sticky;top:40px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.interest{border-top:1px solid var(--ink);padding-top:20px}
+.interest h3{font-size:19px;margin-bottom:12px;letter-spacing:-.015em}
+.interest p,.muted{color:var(--muted)}
+
+.feature{border-top:1px solid var(--ink);padding:36px 0 96px}
+.feature:last-of-type{padding-bottom:72px}
+.feature h3{font-size:clamp(30px,4vw,52px);letter-spacing:-.04em;max-width:18ch}
+.meta{font-size:14px;color:var(--muted);margin:12px 0 24px}
+.feature>p{max-width:66ch}
+ul.points{list-style:none;margin-top:28px}
+ul.points li{padding:18px 0;border-top:1px solid var(--line)}
+ul.points strong{font-weight:500}
+.stack{font-size:13px;color:var(--muted);margin:24px 0}
+.feature>a{display:inline-block;font-weight:500;font-size:15px;text-decoration:underline}
+.tiers{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin:40px 0 12px}
+.tiers div{height:3px;background:var(--ink);opacity:.2;font-size:0}
+.tiers div:nth-child(2){opacity:.4}.tiers div:nth-child(3){opacity:.65}.tiers div:nth-child(4){opacity:1}
+.axis{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.phases{list-style:none;margin:32px 0}
+.phases li{display:grid;grid-template-columns:120px 1fr;gap:24px;padding:22px 0;border-top:1px solid var(--line)}
+.phases b{font-weight:500}
+.bars{margin:40px 0;background:var(--mist);padding:clamp(20px,4vw,40px);border-radius:4px}
+.bar{display:grid;grid-template-columns:140px 1fr 48px;gap:16px;align-items:center;font-size:14px;margin-top:14px}
+.bar i{height:2px;background:var(--ink);width:var(--w)}
+.bar.base i{background:var(--silver)}
+.bar b{text-align:right;font-weight:500;font-variant-numeric:tabular-nums}
+
+.row{display:grid;grid-template-columns:220px 1fr;gap:32px;padding:32px 0;border-top:1px solid var(--line)}
+.row h3{font-size:19px;letter-spacing:-.015em}
+.row .meta{margin:8px 0 0}
+details{margin-top:14px}summary{cursor:pointer;font-weight:500;font-size:14px}
+details>*:not(summary){margin-top:12px}
+
+.paper{border-top:1px solid var(--ink);padding-top:32px}
+.paper h3{font-size:clamp(24px,3vw,34px);letter-spacing:-.025em;line-height:1.2;margin-bottom:24px}
+.paper p{color:var(--muted)}.paper strong{color:var(--ink);font-weight:500}
+
+dl{display:grid;grid-template-columns:200px 1fr;border-top:1px solid var(--ink)}
+dt,dd{border-bottom:1px solid var(--line);padding:18px 0}
+dt{font-weight:500}dd{color:var(--muted)}
+
+footer{background:var(--black);color:var(--white);margin-top:clamp(96px,12vw,176px);padding:clamp(88px,11vw,160px) 0 32px;text-align:center}
+footer h2{font-size:clamp(36px,6vw,80px);letter-spacing:-.04em;margin-bottom:40px}
+footer .btn{display:inline-block;overflow-wrap:anywhere;max-width:100%}
+.foot-row{display:flex;justify-content:center;flex-wrap:wrap;gap:32px;margin-top:40px;color:var(--silver)}
+.copy{margin-top:96px;padding-top:24px;border-top:1px solid #1f2024;font-size:13px;color:#7d818a}
+
+@media (max-width:900px){
+  section{grid-template-columns:1fr;gap:32px}
+  section>h2{position:static}
+}
+@media (max-width:600px){
+  .two,.row,.phases li,dl{grid-template-columns:1fr}
+  .two{gap:32px}.row,.phases li,dl{gap:6px}
+  dt{border:0;padding-bottom:0}dd{padding-top:4px}
+  nav ul{gap:24px}
+  canvas{height:220px}
+  .bar{grid-template-columns:104px 1fr 44px;gap:10px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <nav aria-label="Main">
+      <span>Ekamveer Singh</span>
+      <ul>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="intro">
+      <h1>Only as much intelligence as the problem needs.</h1>
+      <p class="bio">I’m Ekamveer (Kam), a B.Tech CSE-AI student at PEC Chandigarh. I work on making LLM inference reliable and efficient, through routing, verification and local-first deployment.</p>
+      <div class="actions">
+        <a class="btn" href="#projects">View my work</a>
+        <a class="btn" href="./index.html">Make it Basic ↗</a>
+        <a href="Ekamveer_Singh_CV.pdf" target="_blank" rel="noopener">Open my CV</a>
+        <a href="https://github.com/Cheese-Singh" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <figure>
+      <canvas id="flow" role="img" aria-label="Of 100 code problems, 92 were resolved by the first model, 8 by the second, and none needed the third or fourth."></canvas>
+      <div class="tierlabels" aria-hidden="true">
+        <div><b>92</b>gpt-oss-20b</div><div><b>8</b>gemma4</div><div><b>0</b>nemotron-3-super</div><div><b>0</b>nemotron-3-ultra</div>
+      </div>
+      <figcaption>Where 100 code problems stopped in Phase I of my LLM Cascade study. All passed their tests, with mean tokens per query rising from 693 (first model alone) to 808. The motion is illustrative.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="interests">
+    <h2>Focus</h2>
+    <div>
+    <div class="two">
+      <div class="interest">
+        <h3>Reliable multi-model and multi-agent systems</h3>
+        <p>Robustness, plus verification and escalation strategies that reduce hallucination and error in cascaded pipelines.</p>
+      </div>
+      <div class="interest">
+        <h3>Efficient, local-first inference</h3>
+        <p>Running capable models on-device where possible, with learned routing that decides when a stronger or cloud model is needed.</p>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Selected work</h2>
+    <div>
+
+    <article class="feature">
+      <h3>Gwen, a local personal AI assistant</h3>
+      <p class="meta">Since April 2026. Version 1.1 is live.</p>
+      <p>A privacy-aware agentic voice assistant for Apple Silicon, with a native SwiftUI interface and a Python/FastAPI backend. It grew out of my MLX exploration series, and I built it independently across 15 stages.</p>
+      <div class="tiers" aria-hidden="true"><div>1</div><div>2</div><div>3</div><div>4</div></div>
+      <div class="axis"><span>On-device</span><span>Cloud</span></div>
+      <ul class="points">
+        <li><strong>Four-tier model routing</strong> with automatic fallback, plus query routing built to ground responses and reduce hallucination.</li>
+        <li><strong>Full-duplex voice:</strong> speaker verification (ECAPA-TDNN), echo cancellation (WebRTC AEC3), sentence-level TTS, interruption handling, and voice/text switching.</li>
+        <li><strong>Memory and tools:</strong> persistent state, session history, semantic retrieval, tool calling, macOS control, and image, PDF and Word input.</li>
+      </ul>
+      <p class="stack">MLX, MLX-Whisper, MLX-audio, SpeechBrain, Ollama, SQLite, ChromaDB, SwiftUI</p>
+      <a href="https://github.com/Cheese-Singh/Gwen-v1" target="_blank" rel="noopener">View Gwen on GitHub</a>
+    </article>
+
+    <article class="feature">
+      <h3>LLM Cascade: minimum sufficient inference</h3>
+      <p class="meta">Research, 2026. Phase IV complete.</p>
+      <p>Can a system stop once it has done enough, instead of always calling the strongest model? The ladder is gpt-oss-20b, gemma4, nemotron-3-super, then nemotron-3-ultra. Stronger layers receive the failed answer and the verification feedback.</p>
+      <ol class="phases">
+        <li><b>Phase I</b><div>Sandboxed harness over 100 code problems with deterministic tests. L1 alone reached 90%. Execution-gated escalation reached 100% while escalating only 8% of problems, all resolved at L2, with mean tokens rising from 693 to 808 per query.</div></li>
+        <li><b>Phase II</b><div>Contextual sequential evaluation across coding, mathematics and finance, establishing oracle labels for the minimum sufficient layer per problem.</div></li>
+        <li><b>Phase III</b><div>A logistic-regression router trained on cheap response features (confidence, answer similarity, length, numeric density, reasoning structure, final-answer presence) on TAT-QA, with no LLM judge at inference. On 50 held-out questions it reached 96% accuracy (Always-L1: 94%) with about 80% lower latency than always using the strongest model. A 4% false-stop rate remained the open problem.</div></li>
+        <li><b>Phase IV</b><div>Four tiers over 120 financial-audit queries (51 train, 26 validation, 43 test), with a learned router that uses runtime signals only, so no gold answers are available at inference. On the 43 held-out cases it reached 100% accuracy at about 4.2k tokens per case, against 74.4% at about 9.5k for always using the largest model. The router’s figure was 86% before six verifier and judge false rejections were fixed, so treat it as test-informed.</div></li>
+      </ol>
+      <p><strong>Findings:</strong> self-reported confidence correlated negatively with correctness (−0.73), making it a poor reliability signal. On audit queries, the largest model over-answered when evidence was missing instead of abstaining, so bigger was not always better.</p>
+      <p class="stack">Python, Ollama, logistic regression, TAT-QA, runtime verification, evaluation harness</p>
+      <a href="https://github.com/Cheese-Singh/LLM-Cascade" target="_blank" rel="noopener">View Phases I to IV on GitHub</a>
+    </article>
+
+    <article class="feature">
+      <h3>WhiteBoxer: lighter fine-tuning for supportive dialogue</h3>
+      <p class="meta">Research, 2026. Evaluation in progress.</p>
+      <p>A controlled study of parameter-efficient fine-tuning for OPT-350M on mental-health-oriented supportive conversation, using MentalChat16K and ESConv with held-out evaluation.</p>
+      <div class="bars">
+        <p style="margin-bottom:10px"><strong>Test perplexity (lower is better)</strong></p>
+        <div class="bar base"><span>Base OPT-350M</span><i style="--w:100%"></i><b>20.25</b></div>
+        <div class="bar"><span>Pruned LoRA</span><i style="--w:46.8%"></i><b>9.48</b></div>
+        <div class="bar"><span>Dense LoRA</span><i style="--w:43.5%"></i><b>8.80</b></div>
+        <div class="bar"><span>LoRA + Adapters</span><i style="--w:42.9%"></i><b>8.69</b></div>
+      </div>
+      <p>I’m also evaluating response quality, repetition, context handling and failure cases. This is a non-clinical research prototype and has not been clinically validated.</p>
+      <p class="stack">PEFT, LoRA, structured pruning, bottleneck adapters</p>
+    </article>
+
+    <article class="row">
+      <div><h3>Fungal keratitis screening</h3><p class="meta">Prototype, July 2026</p></div>
+      <div>
+        <p>Screens for fungal keratitis from confocal microscopy images and patient risk factors. A 3-person team built it after a PGI-MER physician raised a clinical need to faculty. I led system architecture and built the LLM layer that writes clinician-readable summaries.</p>
+        <p class="muted">Our team developed and evaluated it independently. There is no formal agreement with PGI-MER, and it has not been adopted or deployed there.</p>
+        <details><summary>How it works</summary><p>We benchmarked seven image-processing pipelines. Model 7 powers the production pipeline, with a stacked ensemble for classification.</p><p class="stack">Python, FastAPI, React, OpenCV, scikit-image, scikit-learn, Random Forest</p></details>
+      </div>
+    </article>
+
+    <article class="row">
+      <div><h3>EVNet-Tiny</h3><p class="meta">Research, 2026. Baselines pending.</p></div>
+      <div>
+        <p>A 6.70M-parameter image classifier trained from scratch on Tiny ImageNet. It reached 67.40% top-1 and 85.78% top-5 on validation (EMA weights, best epoch, single seed) at about 1.46 GMACs per image.</p>
+        <details><summary>Recipe and caveats</summary>
+          <p>ConvNeXt-style blocks handle the high-resolution stages, with global self-attention only at the final 8×8 stage. Trained on one T4 with AdamW, warm-up and cosine decay, MixUp/CutMix, RandAugment, stochastic depth, LayerScale and label smoothing.</p>
+          <p>Validation loss rose after roughly epoch 100 (overfitting). Same-recipe ResNet-18/50 baselines are still to be run, so I make no accuracy claim against ResNet. A saliency-guided fractal-mixing fine-tune (S²-FracMix) gave no gain in the epochs run.</p>
+        </details>
+      </div>
+    </article>
+
+    <article class="row">
+      <div><h3>MLX Inference Series</h3><p class="meta">Systems</p></div>
+      <p>A step-by-step exploration of LLM inference on Apple Silicon, from tensor operations and manual embeddings to local Qwen3.5-9B chat, voice pipelines, tool use and real-time audio. The later stages became Gwen.</p>
+    </article>
+
+    <article class="row">
+      <div><h3>Ollama Series</h3><p class="meta">Systems</p></div>
+      <p>Scripts for streamed generation, vision, stateful chat, think-block stripping and repetition prevention, continuing into function calling over a CSV inventory and a CLI for Modelfiles, validation and benchmarking.</p>
+    </article>
+
+    <article class="row">
+      <div><h3>Research ML Pipeline</h3><p class="meta">Research</p></div>
+      <p>CatBoost regression predicting supercapacitor capacitance from material, synthesis and electrolyte features (leave-one-out cross-validation), plus an OpenAlex trend analyzer for publication volume.</p>
+    </article>
+
+    <article class="row">
+      <div><h3>Mini apps</h3><p class="meta">Applications</p></div>
+      <p>A SwiftUI voice summariser with a FastAPI backend (MLX-Whisper, Qwen3.5-9B), and a Spanish, French and Italian translation prototype using Gemma-4B.</p>
+    </article>
+    </div>
+  </section>
+
+  <section id="research">
+    <h2>Publication</h2>
+    <div>
+    <article class="paper">
+      <h3>Interface-Driven Electrochemical Performance of Hybrid MXenes for High-Performance Supercapacitors: Insights and Challenges</h3>
+      <p><strong>Under review.</strong> Co-authored review, Current Opinion in Solid State &amp; Materials Science, 2026.</p>
+      <p>I independently authored the AI methodology section.</p>
+    </article>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2>About</h2>
+    <div>
+    <dl>
+      <dt>Studying</dt><dd>B.Tech CSE-AI, Punjab Engineering College, Chandigarh. Graduating May 2028.</dd>
+      <dt>Grades</dt><dd>9.01 CGPA, and 10.00 in my Quantum Technology minor</dd>
+      <dt>Along the way</dt><dd>Finalist, Amazon ML Summer School 2026. Op-ed published in <em>The Tribune</em> (2023).</dd>
+      <dt>I speak</dt><dd>Punjabi, English, Hindi, Norwegian</dd>
+      <dt>Languages I code in</dt><dd>Python, C++, Swift, SQL</dd>
+      <dt>ML and AI</dt><dd>PyTorch, TensorFlow, MLX, MLX-VLM, scikit-learn, CatBoost, OpenCV</dd>
+      <dt>Systems</dt><dd>MLX Swift, SwiftUI, Apple Silicon inference, FastAPI, Ollama</dd>
+      <dt>Data</dt><dd>NumPy, Pandas, Matplotlib, MySQL, PostgreSQL, MongoDB, SQLite</dd>
+    </dl>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Get in touch</h2>
+    <a class="btn" href="mailto:ekamveer.singh06@gmail.com">ekamveer.singh06@gmail.com</a>
+    <div class="foot-row">
+      <a href="https://github.com/Cheese-Singh" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/ekamveer-singh-278747326/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="Ekamveer_Singh_CV.pdf" target="_blank" rel="noopener">CV</a>
+    </div>
+    <p class="copy">© 2026 Ekamveer Singh</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var c=document.getElementById('flow'),x=c.getContext('2d'),w,h,dots=[];
+  var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function rnd(n){var v=Math.sin(n*12.9898)*43758.5453;return v-Math.floor(v);}
+  for(var i=0;i<100;i++){
+    var far=i%12===5&&i<96;            /* exactly 8 of 100 go on to model 2 */
+    dots.push({far:far,y:(i+.5)/100,o:rnd(i+1),s:rnd(i+101)});
+  }
+  function size(){
+    var r=devicePixelRatio||1;w=c.clientWidth;h=c.clientHeight;
+    c.width=w*r;c.height=h*r;x.setTransform(r,0,0,r,0,0);
+    if(still)draw(0);
+  }
+  function draw(t){
+    x.clearRect(0,0,w,h);
+    x.fillStyle='#24262b';
+    for(var k=0;k<4;k++)x.fillRect(Math.round(w*k/4),0,1,h);
+    dots.forEach(function(d){
+      var p=still?.8:(t/7000+d.o)%1;
+      var end=w*(d.far?.29+d.s*.17:.05+d.s*.16);
+      var q=Math.min(p/.7,1),e=1-Math.pow(1-q,3);
+      var px=end*e,py=8+d.y*(h-16);
+      var a=p>.85?(1-p)/.15:Math.min(p*8,1);
+      var rgb=d.far?'157,189,255':'255,255,255';
+      var tail=x.createLinearGradient(px-48,0,px,0);
+      tail.addColorStop(0,'rgba('+rgb+',0)');tail.addColorStop(1,'rgba('+rgb+','+a*.7+')');
+      x.fillStyle=tail;x.fillRect(Math.max(0,px-48),py,Math.min(48,px),1);
+      x.fillStyle='rgba('+rgb+','+a+')';x.fillRect(px,py-1,3,3);
+    });
+    if(!still)requestAnimationFrame(draw);
+  }
+  addEventListener('resize',size);size();
+  if(!still)requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>
